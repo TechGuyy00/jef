@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEF3 | Professional Waterproofing & Renovation</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for professional icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'jef3-blue': '#1f64c6', // Primary brand blue (inspired by the banner in the image)
+                        'jef3-cta': '#FF8C00', // Vibrant Call-to-Action orange
+                        'jef3-dark': '#333333',
+                        'jef3-bg': '#f8f8f8',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Ensures smooth transition for page views */
+        .page-content {
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        /* Custom style for the large diagonal banner effect on the home page hero */
+        .diagonal-bg {
+            background-color: #1f64c6; /* jef3-blue */
+            transform: skewY(-4deg);
+            transform-origin: 0;
+        }
+
+        /* Image Placeholder Styling */
+        .placeholder-img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e5e7eb; /* Light gray placeholder background */
+            color: #6b7280; /* Dark gray text */
+            font-size: 0.9rem;
+            text-align: center;
+            border-radius: 0.75rem;
+            border: 1px dashed #9ca3af;
+        }
+    </style>
+</head>
+
+<body class="bg-jef3-bg min-h-screen flex flex-col font-sans text-jef3-dark">
+
+    <!-- Navigation -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <!-- Logo/Brand Name -->
+            <div class="text-2xl font-extrabold text-jef3-blue tracking-tight">
+                JEF3 <span class="text-sm font-medium text-jef3-dark">Renovation</span>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex space-x-6">
+                <a href="#home" class="nav-link text-jef3-dark hover:text-jef3-blue transition duration-150 font-medium">Home</a>
+                <a href="#services" class="nav-link text-jef3-dark hover:text-jef3-blue transition duration-150 font-medium">Our Services</a>
+                <a href="#about" class="nav-link text-jef3-dark hover:text-jef3-blue transition duration-150 font-medium">About & Contact</a>
+            </nav>
+
+            <!-- Call to Action Button (visible on desktop) -->
+            <button onclick="document.location.hash='#about'" class="hidden md:block bg-jef3-cta text-white px-5 py-2 rounded-xl font-bold hover:bg-orange-600 transition duration-300 shadow-md">
+                CALL JAMES NOW!
+            </button>
+
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-button" class="md:hidden p-2 text-jef3-dark rounded-md">
+                <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <a href="#home" class="block py-3 px-4 text-jef3-dark hover:bg-gray-50 transition duration-150 border-b border-gray-100" onclick="hideMobileMenu()">Home</a>
+            <a href="#services" class="block py-3 px-4 text-jef3-dark hover:bg-gray-50 transition duration-150 border-b border-gray-100" onclick="hideMobileMenu()">Our Services</a>
+            <a href="#about" class="block py-3 px-4 text-jef3-dark hover:bg-gray-50 transition duration-150 border-b border-gray-100" onclick="hideMobileMenu()">About & Contact</a>
+            <button onclick="document.location.hash='#about'; hideMobileMenu();" class="w-full bg-jef3-cta text-white py-3 font-bold hover:bg-orange-600 transition duration-300">
+                CALL JAMES NOW!
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-container" class="flex-grow w-full">
+        <!-- Page content will be injected here by JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-jef3-dark text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-lg font-semibold mb-2">JEF3 Professional Waterproofing & Renovation</p>
+            <p class="text-sm">&copy; 2025 All Rights Reserved. Transforming & Protecting Your Property.</p>
+            <div class="flex justify-center space-x-4 mt-3">
+                <a href="#services" class="text-gray-400 hover:text-jef3-cta text-sm">Services</a>
+                <span class="text-gray-600">|</span>
+                <a href="#about" class="text-gray-400 hover:text-jef3-cta text-sm">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Routing and Interaction -->
+    <script>
+        // Placeholder assets for professional look
+        const PLACEHOLDER_IMAGES = {
+            hero: 'asset/b4.jpg',
+            waterproofing: 'asset/we.jpg',
+            painting: 'asset/ag.jpg',
+            renovation: 'asset/ah.jpg',
+            james: 'asset/aa.jpg',
+        };
+
+        const pages = {
+            'home': `
+                <!-- Hero Section -->
+                <section class="relative overflow-hidden pt-10 md:pt-0 pb-20 mb-12">
+                    <div class="absolute inset-0 diagonal-bg h-3/5"></div>
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-20">
+                        
+                        <div class="lg:flex lg:items-center lg:justify-between">
+                            <div class="lg:w-1/2 text-white p-6 rounded-xl bg-jef3-blue/90 shadow-2xl backdrop-blur-sm lg:mr-8 mb-8 lg:mb-0">
+                                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+                                    Transforming & Protecting Your Property
+                                </h1>
+                                <p class="text-lg opacity-90 mb-6">
+                                    Specialists in comprehensive **Waterproofing**, meticulous **Painting**, and full-scale **Home Renovation**. JEF3 delivers quality, durability, and peace of mind on every project.
+                                </p>
+                                <a href="#services" class="inline-block bg-jef3-cta text-white text-xl px-8 py-3 rounded-full font-bold hover:bg-orange-600 transition duration-300 shadow-lg">
+                                    Explore Our Services 
+                                </a>
+                            </div>
+
+                            <div class="lg:w-1/2 shadow-2xl rounded-xl overflow-hidden">
+                                <img src="${PLACEHOLDER_IMAGES.hero}" alt="JEF3 Project Example" class="w-full h-auto object-cover rounded-xl" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/1f64c6/ffffff?text=JEF3+Quality+Work';" loading="lazy">
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+                
+                <!-- Core Competencies -->
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                    <h2 class="text-3xl font-bold text-center mb-12 text-jef3-dark">Our Core Expertise</h2>
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Card 1: Waterproofing -->
+                        <div class="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-jef3-blue">
+                            <div class="text-jef3-blue mb-4"><i data-lucide="droplet" class="w-10 h-10"></i></div>
+                            <h3 class="text-xl font-semibold mb-3">Advanced Waterproofing</h3>
+                            <p class="text-gray-600">Protect your investments from water damage with our specialized sealing systems. We handle flat roofs, basements, and complex structures, ensuring long-term defense against leaks and moisture.</p>
+                        </div>
+                        
+                        <!-- Card 2: Painting -->
+                        <div class="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-jef3-cta">
+                            <div class="text-jef3-cta mb-4"><i data-lucide="paint-roller" class="w-10 h-10"></i></div>
+                            <h3 class="text-xl font-semibold mb-3">Meticulous Painting</h3>
+                            <p class="text-gray-600">From vibrant exteriors to flawless interiors, our painting services use premium, durable paints for a perfect finish. We ensure proper surface preparation for lasting results.</p>
+                        </div>
+                        
+                        <!-- Card 3: Renovation -->
+                        <div class="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-jef3-blue">
+                            <div class="text-jef3-blue mb-4"><i data-lucide="home" class="w-10 h-10"></i></div>
+                            <h3 class="text-xl font-semibold mb-3">Quality Home Renovation</h3>
+                            <p class="text-gray-600">Upgrade your living space with our tailored renovation services. Kitchens, bathrooms, structural alterations—we manage the entire process from design to perfect execution.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- CTA Banner -->
+                <section class="bg-jef3-blue mt-12 py-16">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Ready to Start Your Project?</h2>
+                        <p class="text-xl text-white opacity-80 mb-8">Don't wait. Get professional advice and a free quote from James today.</p>
+                        <a href="#about" class="inline-block bg-jef3-cta text-white text-2xl px-10 py-4 rounded-full font-extrabold hover:bg-orange-600 transition duration-300 shadow-2xl transform hover:scale-105">
+                            CALL JAMES NOW!
+                        </a>
+                    </div>
+                </section>
+            `,
+            'services': `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <h1 class="text-4xl font-extrabold text-jef3-dark mb-4 border-b-4 border-jef3-blue pb-2">Comprehensive Service Offerings</h1>
+                    <p class="text-xl text-gray-600 mb-12">Detailing our commitment to quality, durability, and aesthetic excellence across all three core areas.</p>
+
+                    <!-- Service 1: Advanced Waterproofing -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg mb-12 flex flex-wrap lg:flex-nowrap items-center">
+                        <div class="lg:w-1/2 lg:pr-8 mb-6 lg:mb-0">
+                            <h2 class="text-3xl font-bold text-jef3-blue mb-3 flex items-center"><i data-lucide="droplet" class="w-7 h-7 mr-2"></i> Waterproofing</h2>
+                            <p class="text-gray-700 mb-4">We specialize in preventing water ingress in all areas, protecting your building's structural integrity and preventing costly interior damage. Our techniques are industrial-grade and long-lasting.</p>
+                            <ul class="space-y-2 list-none text-gray-600">
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> Flat & Pitched Roof Waterproofing</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> Basement and Foundation Sealing</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> Joint Sealing and Crack Repair</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> Guaranteed Materials and Workmanship</li>
+                            </ul>
+                        </div>
+                        <div class="lg:w-1/2">
+                            <img src="${PLACEHOLDER_IMAGES.waterproofing}" alt="Waterproofing application" class="w-full h-auto rounded-xl shadow-md" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x400/3c82f6/ffffff?text=Waterproofing+Solutions';">
+                        </div>
+                    </div>
+
+                    <!-- Service 2: Premium Painting -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg mb-12 flex flex-wrap lg:flex-nowrap items-center">
+                        <div class="lg:w-1/2 order-last lg:order-first">
+                            <img src="${PLACEHOLDER_IMAGES.painting}" alt="Professional house painting" class="w-full h-auto rounded-xl shadow-md" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x400/f59e0b/ffffff?text=Painting+Excellence';">
+                        </div>
+                        <div class="lg:w-1/2 lg:pl-8 mb-6 lg:mb-0 order-first lg:order-last">
+                            <h2 class="text-3xl font-bold text-jef3-cta mb-3 flex items-center"><i data-lucide="paint-roller" class="w-7 h-7 mr-2"></i> Premium Painting</h2>
+                            <p class="text-gray-700 mb-4">A fresh coat of paint dramatically improves curb appeal and protects surfaces. We offer high-quality, durable paint jobs for residential, commercial, and industrial properties.</p>
+                            <ul class="space-y-2 list-none text-gray-600">
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> Exterior and Interior Specialists</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> Surface Preparation and Repair</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> Expert Color Consultation</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> Low-VOC, Eco-Friendly Options Available</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 3: Home Renovation -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg flex flex-wrap lg:flex-nowrap items-center">
+                        <div class="lg:w-1/2 lg:pr-8 mb-6 lg:mb-0">
+                            <h2 class="text-3xl font-bold text-jef3-blue mb-3 flex items-center"><i data-lucide="home" class="w-7 h-7 mr-2"></i> Home Renovation</h2>
+                            <p class="text-gray-700 mb-4">Transform your house into your dream home. Our team manages every aspect of your renovation, ensuring a smooth, on-time, and on-budget project with superior finishes.</p>
+                            <ul class="space-y-2 list-none text-gray-600">
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> Kitchen and Bathroom Upgrades</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> General Alterations and Additions</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> Tiling, Flooring, and Drywall</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2 flex-shrink-0"></i> Full Project Management</li>
+                            </ul>
+                        </div>
+                        <div class="lg:w-1/2">
+                            <img src="${PLACEHOLDER_IMAGES.renovation}" alt="Kitchen renovation example" class="w-full h-auto rounded-xl shadow-md" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x400/22c55e/ffffff?text=Renovation+Expertise';">
+                        </div>
+                    </div>
+                </div>
+            `,
+            'about': `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <h1 class="text-4xl font-extrabold text-jef3-dark mb-12 border-b-4 border-jef3-blue pb-2">Meet James & Contact JEF3</h1>
+
+                    <!-- James Profile Section -->
+                    <div class="bg-white p-8 rounded-2xl shadow-2xl mb-12 border-t-8 border-jef3-cta flex flex-col md:flex-row items-center">
+                        <div class="w-36 h-36 md:w-48 md:h-48 flex-shrink-0 mb-6 md:mb-0 md:mr-8 rounded-full overflow-hidden border-4 border-jef3-blue">
+                            <img src="${PLACEHOLDER_IMAGES.james}" alt="Profile of James" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/120x120/9ca3af/ffffff?text=James';">
+                        </div>
+                        <div class="text-center md:text-left">
+                            <h2 class="text-3xl font-bold text-jef3-dark mb-2">James P. Fitzgerald - Founder & Lead Specialist</h2>
+                            <p class="text-jef3-cta font-semibold mb-4">Driving Quality in Waterproofing & Renovation Since 2008</p>
+                            <p class="text-gray-600 leading-relaxed">
+                                "My goal with JEF3 is simple: provide superior workmanship and honest service. I personally oversee every project, ensuring our teams meet the highest standards in durability and finish. We treat your property as if it were our own. Call me directly to discuss your needs—let's secure and enhance your investment."
+                            </p>
+                            <div class="mt-6 flex justify-center md:justify-start">
+                                <a href="tel:5551234567" class="bg-jef3-cta text-white text-xl px-8 py-3 rounded-xl font-bold hover:bg-orange-600 transition duration-300 shadow-xl flex items-center">
+                                    <i data-lucide="phone" class="w-5 h-5 mr-2"></i> CALL JAMES NOW! (555) 123-4567
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information & Form -->
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <!-- Contact Details -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg">
+                            <h3 class="text-2xl font-bold text-jef3-dark mb-4 border-b pb-2">Get in Touch</h3>
+                            <div class="space-y-4 text-gray-700">
+                                <p class="flex items-center"><i data-lucide="map-pin" class="w-5 h-5 text-jef3-blue mr-3"></i> Serving the Greater Metro Area</p>
+                                <p class="flex items-center"><i data-lucide="mail" class="w-5 h-5 text-jef3-blue mr-3"></i> <a href="mailto:james@jef3services.com" class="hover:underline">james@jef3services.com</a></p>
+                                <p class="flex items-center"><i data-lucide="phone" class="w-5 h-5 text-jef3-blue mr-3"></i> Office: (555) 987-6543</p>
+                            </div>
+                        </div>
+
+                        <!-- Mock Contact Form -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg">
+                            <h3 class="text-2xl font-bold text-jef3-dark mb-4 border-b pb-2">Request a Free Estimate</h3>
+                            <form class="space-y-4" onsubmit="handleFormSubmit(event)">
+                                <input type="text" placeholder="Your Name" required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-jef3-blue">
+                                <input type="email" placeholder="Your Email" required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-jef3-blue">
+                                <textarea placeholder="Describe your project (Waterproofing, Painting, Renovation, etc.)" rows="4" required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-jef3-blue"></textarea>
+                                <button type="submit" class="w-full bg-jef3-blue text-white px-4 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">
+                                    Send Request
+                                </button>
+                            </form>
+                            <div id="form-message" class="mt-4 text-sm text-center font-medium hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        const appContainer = document.getElementById('app-container');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+
+        // Function to hide the mobile menu
+        function hideMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            // Reset icon to hamburger
+            document.getElementById('menu-icon').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>';
+        }
+
+        // Handle mobile menu toggle
+        mobileMenuButton.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            const icon = document.getElementById('menu-icon');
+            if (isHidden) {
+                // Show hamburger
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>';
+            } else {
+                // Show close icon
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+            }
+        });
+
+        // Simple Hash-based Routing
+        function renderPage() {
+            // Get the current hash, default to 'home' if none exists
+            const hash = window.location.hash.substring(1) || 'home';
+            const pageContent = pages[hash];
+
+            if (pageContent) {
+                // Apply a simple fade-out/fade-in effect
+                appContainer.style.opacity = '0';
+                setTimeout(() => {
+                    appContainer.innerHTML = `<div class="page-content">${pageContent}</div>`;
+                    appContainer.style.opacity = '1';
+                    
+                    // Reinitialize Lucide icons after content is loaded
+                    lucide.createIcons();
+                    
+                    // Scroll to top of the content
+                    window.scrollTo(0, 0);
+
+                    // Update active navigation link styling
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('text-jef3-blue', 'border-b-2', 'border-jef3-blue');
+                        if (link.getAttribute('href') === `#${hash}`) {
+                             link.classList.add('text-jef3-blue', 'border-b-2', 'border-jef3-blue');
+                        }
+                    });
+
+                }, 100); 
+            } else {
+                // Simple 404 page / redirect to home
+                window.location.hash = '#home';
+            }
+        }
+
+        // Mock form submission handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const messageElement = document.getElementById('form-message');
+            messageElement.textContent = 'Thank you for your inquiry! James will contact you within 24 hours.';
+            messageElement.classList.remove('hidden', 'text-red-500');
+            messageElement.classList.add('text-green-600', 'bg-green-50', 'p-3', 'rounded-lg', 'border', 'border-green-300');
+            // Clear the form fields (in a real app, you'd send data here)
+            event.target.reset();
+        }
+
+
+        // Event Listeners for Routing
+        window.addEventListener('hashchange', renderPage);
+        window.addEventListener('load', renderPage);
+
+    </script>
+</body>
+</html>
